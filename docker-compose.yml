@@ -1,0 +1,13 @@
+services:
+  voice-scheduler-agent:
+    build: .
+    ports:
+      - "10100:8000"
+    environment:
+      - CALENDLY_API_KEY=${CALENDLY_API_KEY}
+      - CALENDLY_EVENT_TYPE_URI=${CALENDLY_EVENT_TYPE_URI}
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    restart: unless-stopped
